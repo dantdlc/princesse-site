@@ -11,7 +11,7 @@
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -20,25 +20,33 @@
 <header class="site-header" id="site-header">
   <div class="container header-inner">
     <a href="#hero" class="logo" aria-label="Princesse, accueil">
-      <svg class="logo-crown" viewBox="0 0 32 24" aria-hidden="true">
-        <path d="M2 20 L5 6 L11 14 L16 4 L21 14 L27 6 L30 20 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-        <circle cx="5" cy="6" r="1.4" fill="currentColor"/>
-        <circle cx="16" cy="4" r="1.4" fill="currentColor"/>
-        <circle cx="27" cy="6" r="1.4" fill="currentColor"/>
-        <line x1="2" y1="22" x2="30" y2="22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-      <span class="logo-word">Princesse</span>
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#C084FC"/>
+              <stop offset="1" stop-color="#A855F7"/>
+            </linearGradient>
+          </defs>
+          <circle cx="16" cy="16" r="14" fill="url(#logoGrad)"/>
+          <path d="M9 21 L11 11 L15 17 L16 9 L17 17 L21 11 L23 21 Z" fill="white" opacity="0.96"/>
+        </svg>
+      </span>
+      <span class="logo-text">
+        <span class="logo-word">Princesse</span>
+        <span class="logo-sub">App de rencontre</span>
+      </span>
     </a>
     <nav class="primary-nav" aria-label="Navigation principale">
       <a href="#concept">Concept</a>
-      <a href="#creatrices">Pour les créatrices</a>
-      <a href="#membres">Pour les membres</a>
+      <a href="#creatrices">Créatrices</a>
+      <a href="#membres">Membres</a>
       <a href="#securite">Sécurité</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="header-cta">
-      <a href="#creatrices" class="btn btn-primary btn-sm">Devenir créatrice</a>
-      <a href="#membres" class="btn btn-outline btn-sm">Rejoindre</a>
+      <a href="#waitlist" class="btn btn-ghost btn-sm">Se connecter</a>
+      <a href="#waitlist" class="btn btn-primary btn-sm">Rejoindre</a>
     </div>
     <button class="menu-toggle" aria-label="Ouvrir le menu" id="menu-toggle">
       <span></span><span></span><span></span>
@@ -46,124 +54,146 @@
   </div>
   <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
     <a href="#concept">Concept</a>
-    <a href="#creatrices">Pour les créatrices</a>
-    <a href="#membres">Pour les membres</a>
+    <a href="#creatrices">Créatrices</a>
+    <a href="#membres">Membres</a>
     <a href="#securite">Sécurité</a>
     <a href="#faq">FAQ</a>
     <div class="mobile-nav-cta">
-      <a href="#creatrices" class="btn btn-primary">Devenir créatrice</a>
-      <a href="#membres" class="btn btn-outline">Rejoindre</a>
+      <a href="#waitlist" class="btn btn-ghost">Se connecter</a>
+      <a href="#waitlist" class="btn btn-primary">Rejoindre</a>
     </div>
   </div>
 </header>
 
 <!-- ===================== HERO ===================== -->
 <section class="hero" id="hero">
-  <div class="hero-bg-orb hero-bg-orb-1" aria-hidden="true"></div>
-  <div class="hero-bg-orb hero-bg-orb-2" aria-hidden="true"></div>
-  <div class="container hero-inner">
-    <div class="hero-copy reveal">
-      <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        Cercle privé · Sur invitation
-      </div>
-      <h1 class="hero-title">
-        L'authenticité<br/>
-        <em>a une valeur.</em>
-      </h1>
-      <p class="hero-sub">
-        La première application de rencontre où les femmes sont rémunérées pour chaque conversation.
-        Profils 100% vérifiés. Zéro bot. Zéro faux compte.
-      </p>
-      <div class="hero-ctas">
-        <a href="#creatrices" class="btn btn-primary btn-lg">
-          Je suis une femme, je veux gagner
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href="#membres" class="btn btn-outline btn-lg">
-          Je suis un homme, je veux rencontrer
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
-      <div class="hero-badge">
-        <svg viewBox="0 0 20 20" aria-hidden="true" class="hero-badge-icon">
-          <path d="M10 2 L17 5 V10 C17 14 13.5 17 10 18 C6.5 17 3 14 3 10 V5 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
-          <path d="M7 10 L9 12 L13 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Vérification par pièce d'identité obligatoire
-      </div>
-    </div>
+  <div class="hero-card">
+    <div class="hero-grid">
+      <div class="hero-copy reveal">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          Cercle privé · Sur invitation
+        </div>
+        <h1 class="hero-title">
+          L'authenticité<br/>
+          a une <span class="title-accent">valeur.</span>
+        </h1>
+        <p class="hero-sub">
+          La première application française où les femmes sont <strong>rémunérées</strong> pour chaque conversation. Profils 100% vérifiés. Zéro bot, zéro faux compte.
+        </p>
+        <div class="hero-ctas">
+          <a href="#creatrices" class="btn btn-primary btn-lg">
+            Devenir créatrice
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#membres" class="btn btn-ghost-light btn-lg">
+            Je veux rencontrer
+          </a>
+        </div>
 
-    <div class="hero-visual reveal" aria-hidden="true">
-      <div class="phone">
-        <div class="phone-notch"></div>
-        <div class="phone-screen">
-          <div class="phone-status">
-            <span>9:41</span>
-            <div class="phone-status-right">
-              <svg viewBox="0 0 16 10" width="16" height="10"><rect x="0" y="2" width="2" height="6" rx=".5" fill="currentColor"/><rect x="3" y="1" width="2" height="7" rx=".5" fill="currentColor"/><rect x="6" y="0" width="2" height="8" rx=".5" fill="currentColor"/></svg>
-              <svg viewBox="0 0 16 10" width="16" height="10"><path d="M1 5 Q8 -1 15 5" stroke="currentColor" stroke-width="1.2" fill="none"/><circle cx="8" cy="7" r="1.2" fill="currentColor"/></svg>
-              <svg viewBox="0 0 24 10" width="22" height="10"><rect x="0" y="1" width="20" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1"/><rect x="2" y="3" width="14" height="4" rx="1" fill="currentColor"/><rect x="21" y="3.5" width="1.5" height="3" rx=".5" fill="currentColor"/></svg>
-            </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-value">100<span>%</span></div>
+            <div class="hero-stat-label">Profils vérifiés<br/>par pièce d'identité</div>
           </div>
-          <div class="phone-topbar">
-            <svg viewBox="0 0 20 20" width="20" height="20"><path d="M3 16 L17 16 M3 10 L17 10 M3 4 L17 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-            <div class="phone-logo">Princesse</div>
-            <svg viewBox="0 0 20 20" width="18" height="18"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 14 L18 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div class="hero-stat">
+            <div class="hero-stat-value">90<span>%</span></div>
+            <div class="hero-stat-label">Reversés aux<br/>créatrices</div>
           </div>
-          <div class="profile-card">
-            <div class="profile-photo">
-              <div class="profile-photo-grad"></div>
-              <div class="profile-photo-shape"></div>
-              <div class="verified-badge">
-                <svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 1 L13 3 V8 C13 11 10.5 13.5 8 14 C5.5 13.5 3 11 3 8 V3 Z" fill="currentColor"/><path d="M5.5 8 L7 9.5 L10.5 6" stroke="white" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Vérifiée
-              </div>
-              <div class="profile-online"></div>
+          <div class="hero-stat">
+            <div class="hero-stat-value">0</div>
+            <div class="hero-stat-label">Bot, faux compte<br/>ou abonnement</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=900&q=80&auto=format&fit=crop" alt="Membre Princesse souriante" loading="eager" />
+          <div class="hero-photo-overlay" aria-hidden="true"></div>
+
+          <div class="hero-badge-verified" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="14" height="14"><path d="M10 1 L17 4 V10 C17 14 13.5 17 10 19 C6.5 17 3 14 3 10 V4 Z" fill="currentColor"/><path d="M6.5 10 L9 12.5 L13.5 7.5" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Vérifiée
+          </div>
+
+          <div class="hero-floating-card hero-floating-rates">
+            <div class="hf-name">
+              Camille, 27
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#C084FC"/><path d="M5 8 L7 10 L11 6" stroke="white" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
-            <div class="profile-info">
-              <div class="profile-name">
-                <span>Camille, 27</span>
-                <svg viewBox="0 0 16 16" width="14" height="14" class="profile-name-check"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5 8 L7 10 L11 6" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div class="profile-bio">Paris · Architecte d'intérieur · Cinéphile, lectrice, marcheuse.</div>
-              <div class="profile-rates">
-                <div class="rate"><span class="rate-icon">✉</span><span class="rate-label">Message</span><span class="rate-price">2 €</span></div>
-                <div class="rate"><span class="rate-icon">☎</span><span class="rate-label">Appel</span><span class="rate-price">8 €/min</span></div>
-                <div class="rate"><span class="rate-icon">◇</span><span class="rate-label">Photos</span><span class="rate-price">5 €</span></div>
-              </div>
-              <button class="profile-btn">Engager la conversation</button>
+            <div class="hf-row"><span>✉ Message</span><b>2 €</b></div>
+            <div class="hf-row"><span>☎ Appel</span><b>8 €/min</b></div>
+            <div class="hf-row"><span>◇ Photos</span><b>5 €</b></div>
+          </div>
+
+          <div class="hero-floating-card hero-floating-live">
+            <span class="live-dot"></span>
+            <div>
+              <div class="live-title">3 247 créatrices</div>
+              <div class="live-sub">déjà inscrites cette semaine</div>
             </div>
           </div>
         </div>
       </div>
-      <div class="phone-glow"></div>
     </div>
-  </div>
-  <div class="hero-scroll" aria-hidden="true">
-    <span>Découvrir</span>
-    <div class="hero-scroll-line"></div>
+
+    <div class="hero-marquee" aria-hidden="true">
+      <div class="hero-marquee-track">
+        <span>Vérification d'identité</span>
+        <span class="hero-marquee-dot">◆</span>
+        <span>Paiements Stripe sécurisés</span>
+        <span class="hero-marquee-dot">◆</span>
+        <span>RGPD · Données chiffrées</span>
+        <span class="hero-marquee-dot">◆</span>
+        <span>Modération 24/7</span>
+        <span class="hero-marquee-dot">◆</span>
+        <span>Zéro abonnement caché</span>
+        <span class="hero-marquee-dot">◆</span>
+        <span>Vérification d'identité</span>
+        <span class="hero-marquee-dot">◆</span>
+        <span>Paiements Stripe sécurisés</span>
+        <span class="hero-marquee-dot">◆</span>
+        <span>RGPD · Données chiffrées</span>
+        <span class="hero-marquee-dot">◆</span>
+        <span>Modération 24/7</span>
+        <span class="hero-marquee-dot">◆</span>
+        <span>Zéro abonnement caché</span>
+        <span class="hero-marquee-dot">◆</span>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ===================== CONCEPT / PROBLÈME ===================== -->
+<!-- ===================== PROBLEM ===================== -->
 <section class="section problem" id="concept">
   <div class="container">
-    <div class="section-eyebrow reveal">— Le constat</div>
-    <h2 class="section-title reveal">Le marché de la rencontre <em>est cassé.</em></h2>
+    <div class="section-head reveal">
+      <div class="section-eyebrow">— Le constat</div>
+      <h2 class="section-title">Le marché de la rencontre <span class="title-accent">est cassé.</span></h2>
+    </div>
+
     <div class="problem-grid">
-      <div class="problem-card reveal">
+      <article class="problem-card reveal">
         <div class="problem-stat">70<span>%</span></div>
-        <p class="problem-label">des profils féminins sont des bots ou des faux comptes sur les apps classiques.</p>
-      </div>
-      <div class="problem-card reveal">
-        <div class="problem-stat-text">Désertion</div>
-        <p class="problem-label">Les femmes quittent les applications, lassées de la qualité des interactions reçues.</p>
-      </div>
-      <div class="problem-card reveal">
-        <div class="problem-stat-text">Sans garantie</div>
-        <p class="problem-label">Les hommes paient déjà — abonnements, super likes — sans aucune assurance de qualité.</p>
-      </div>
+        <h3>Des profils féminins sont des bots</h3>
+        <p>Sur les apps classiques, près de 7 profils sur 10 sont automatisés ou inactifs. Les utilisateurs paient pour parler à du vide.</p>
+        <div class="problem-card-tag">Sources : études 2024</div>
+      </article>
+
+      <article class="problem-card reveal">
+        <div class="problem-stat-text">↘ Désertion</div>
+        <h3>Les femmes quittent les apps</h3>
+        <p>Lassées du harcèlement, de la qualité des interactions et du manque de respect, elles désertent. Le déséquilibre s'aggrave.</p>
+        <div class="problem-card-tag">Constat utilisateurs</div>
+      </article>
+
+      <article class="problem-card reveal">
+        <div class="problem-stat-text">€ Sans retour</div>
+        <h3>Les hommes paient déjà — pour rien</h3>
+        <p>Abonnements premium, super likes, boosts… Aucune garantie de qualité, aucune réciprocité, aucun cadre clair de rémunération.</p>
+        <div class="problem-card-tag">Tinder, Bumble &amp; co.</div>
+      </article>
     </div>
   </div>
 </section>
@@ -173,160 +203,300 @@
   <div class="container">
     <div class="section-head reveal">
       <div class="section-eyebrow">— La réponse</div>
-      <h2 class="section-title">Une nouvelle ère<br/><em>de la rencontre.</em></h2>
+      <h2 class="section-title">Une nouvelle ère<br/>de la <span class="title-accent">rencontre.</span></h2>
       <p class="section-lede">
-        Princesse remet la valeur au centre. Chaque profil est vérifié, chaque échange a un prix juste,
-        et chaque femme garde le contrôle absolu de son temps.
+        Princesse remet la valeur au centre. Chaque profil est vérifié, chaque échange a un prix juste, et chaque femme garde le contrôle absolu de son temps.
       </p>
     </div>
+
     <div class="solution-grid">
       <article class="solution-card reveal">
+        <div class="solution-card-bg" aria-hidden="true"></div>
         <div class="solution-icon">
           <svg viewBox="0 0 40 40" aria-hidden="true">
-            <path d="M20 4 L34 9 V21 C34 28 28 34 20 36 C12 34 6 28 6 21 V9 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M14 20 L18 24 L26 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20 4 L34 9 V21 C34 28 28 34 20 36 C12 34 6 28 6 21 V9 Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M14 20 L18 24 L26 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
         <h3>Profils 100% vérifiés</h3>
-        <p>Chaque femme valide son identité par pièce officielle. Zéro bot. Aucun homme ne se cache derrière un faux profil féminin.</p>
+        <p>Chaque femme valide son identité par pièce officielle et selfie dynamique. Zéro bot. Aucun homme ne peut se cacher derrière un faux profil féminin.</p>
+        <div class="solution-card-meta">
+          <span class="dot"></span> Vérification sous 24h
+        </div>
       </article>
+
       <article class="solution-card reveal">
+        <div class="solution-card-bg" aria-hidden="true"></div>
         <div class="solution-icon">
           <svg viewBox="0 0 40 40" aria-hidden="true">
-            <circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M20 12 V28 M16 15 H23 C25 15 26 16 26 18 C26 20 25 21 23 21 H17 C15 21 14 22 14 24 C14 26 15 27 17 27 H24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M20 11 V29 M16 14 H23 C25 14 26.5 15.5 26.5 17.5 C26.5 19.5 25 21 23 21 H17 C15 21 13.5 22.5 13.5 24.5 C13.5 26.5 15 28 17 28 H24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
         <h3>Les femmes fixent leurs tarifs</h3>
-        <p>Message, appel, accès photos : chaque créatrice décide librement de la valeur de son temps et de son attention.</p>
+        <p>Message, appel, accès photos : chaque créatrice décide librement de la valeur de son temps et de son attention. Le contrôle total.</p>
+        <div class="solution-card-meta">
+          <span class="dot"></span> Modifiable à tout moment
+        </div>
       </article>
-      <article class="solution-card reveal">
+
+      <article class="solution-card reveal solution-card-highlight">
+        <div class="solution-card-bg" aria-hidden="true"></div>
         <div class="solution-icon">
           <svg viewBox="0 0 40 40" aria-hidden="true">
-            <circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="80 12" stroke-dashoffset="0" transform="rotate(-90 20 20)"/>
-            <text x="20" y="24" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600" fill="currentColor">90%</text>
+            <circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="90 12" transform="rotate(-90 20 20)"/>
+            <text x="20" y="24.5" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="13" font-weight="700" fill="currentColor">90%</text>
           </svg>
         </div>
-        <h3>Une commission, c'est tout</h3>
-        <p>10% pour la plateforme. Le reste — 90% — revient directement à la créatrice via Stripe, sans intermédiaire.</p>
+        <h3>10% de commission, c'est tout</h3>
+        <p>Aucun frais caché. 90% reversés directement à la créatrice via Stripe Connect, sans intermédiaire, sans délai, sur son compte bancaire.</p>
+        <div class="solution-card-meta">
+          <span class="dot"></span> Virement automatique
+        </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CREATRICES SHOWCASE ===================== -->
+<section class="section showcase">
+  <div class="container">
+    <div class="section-head section-head-left reveal">
+      <div class="section-eyebrow">— Quelques créatrices</div>
+      <div class="showcase-head-row">
+        <h2 class="section-title">Des profils <span class="title-accent">authentiques.</span></h2>
+        <p class="section-lede">
+          Toutes vérifiées, toutes uniques. Voici un aperçu des femmes qui rejoignent Princesse.
+        </p>
+      </div>
+    </div>
+
+    <div class="showcase-grid">
+      <article class="creator-card reveal">
+        <div class="creator-photo">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80&auto=format&fit=crop" alt="Créatrice Princesse" loading="lazy" />
+          <span class="creator-verified" aria-label="Profil vérifié">
+            <svg viewBox="0 0 16 16" width="11" height="11"><path d="M8 1 L13 3 V8 C13 11 10.5 13.5 8 14 C5.5 13.5 3 11 3 8 V3 Z" fill="currentColor"/><path d="M5.5 8 L7 9.5 L10.5 6" stroke="#0F0820" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Vérifiée
+          </span>
+          <span class="creator-online" aria-label="En ligne"></span>
+        </div>
+        <div class="creator-info">
+          <div class="creator-name">Léa, 24</div>
+          <div class="creator-bio">Paris · Photographe</div>
+          <div class="creator-rates">
+            <span class="rate-pill"><b>2€</b> message</span>
+            <span class="rate-pill"><b>7€</b>/min</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="creator-card reveal">
+        <div class="creator-photo">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600&q=80&auto=format&fit=crop" alt="Créatrice Princesse" loading="lazy" />
+          <span class="creator-verified">
+            <svg viewBox="0 0 16 16" width="11" height="11"><path d="M8 1 L13 3 V8 C13 11 10.5 13.5 8 14 C5.5 13.5 3 11 3 8 V3 Z" fill="currentColor"/><path d="M5.5 8 L7 9.5 L10.5 6" stroke="#0F0820" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Vérifiée
+          </span>
+          <span class="creator-online"></span>
+        </div>
+        <div class="creator-info">
+          <div class="creator-name">Camille, 27</div>
+          <div class="creator-bio">Lyon · Architecte</div>
+          <div class="creator-rates">
+            <span class="rate-pill"><b>2€</b> message</span>
+            <span class="rate-pill"><b>8€</b>/min</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="creator-card reveal">
+        <div class="creator-photo">
+          <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=600&q=80&auto=format&fit=crop" alt="Créatrice Princesse" loading="lazy" />
+          <span class="creator-verified">
+            <svg viewBox="0 0 16 16" width="11" height="11"><path d="M8 1 L13 3 V8 C13 11 10.5 13.5 8 14 C5.5 13.5 3 11 3 8 V3 Z" fill="currentColor"/><path d="M5.5 8 L7 9.5 L10.5 6" stroke="#0F0820" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Vérifiée
+          </span>
+          <span class="creator-online"></span>
+        </div>
+        <div class="creator-info">
+          <div class="creator-name">Inès, 25</div>
+          <div class="creator-bio">Marseille · Étudiante M2</div>
+          <div class="creator-rates">
+            <span class="rate-pill"><b>1.5€</b> message</span>
+            <span class="rate-pill"><b>6€</b>/min</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="creator-card reveal">
+        <div class="creator-photo">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&q=80&auto=format&fit=crop" alt="Créatrice Princesse" loading="lazy" />
+          <span class="creator-verified">
+            <svg viewBox="0 0 16 16" width="11" height="11"><path d="M8 1 L13 3 V8 C13 11 10.5 13.5 8 14 C5.5 13.5 3 11 3 8 V3 Z" fill="currentColor"/><path d="M5.5 8 L7 9.5 L10.5 6" stroke="#0F0820" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Vérifiée
+          </span>
+          <span class="creator-online"></span>
+        </div>
+        <div class="creator-info">
+          <div class="creator-name">Sarah, 29</div>
+          <div class="creator-bio">Bordeaux · Journaliste</div>
+          <div class="creator-rates">
+            <span class="rate-pill"><b>3€</b> message</span>
+            <span class="rate-pill"><b>9€</b>/min</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="showcase-foot reveal">
+      <span>Toutes les créatrices ci-dessus sont représentatives. Les profils réels sont visibles uniquement aux membres inscrits.</span>
     </div>
   </div>
 </section>
 
 <!-- ===================== POUR LES CRÉATRICES ===================== -->
 <section class="section creatrices" id="creatrices">
-  <div class="creatrices-pattern" aria-hidden="true"></div>
   <div class="container">
-    <div class="section-head reveal">
-      <div class="section-eyebrow">— Pour les créatrices</div>
-      <h2 class="section-title">Devenez créatrice<br/><em>Princesse.</em></h2>
-      <p class="section-lede">
-        Transformez votre temps en revenu, en toute sécurité. Vous gardez le contrôle, nous prenons soin du reste.
-      </p>
-    </div>
-
-    <div class="benefits-grid reveal">
-      <div class="benefit"><div class="check" aria-hidden="true"></div>
-        <div><strong>Vous fixez vos tarifs</strong><span>Sur chaque type d'interaction : message, appel audio, accès photos.</span></div>
-      </div>
-      <div class="benefit"><div class="check" aria-hidden="true"></div>
-        <div><strong>Paiements automatiques</strong><span>Via Stripe Connect, directement sur votre compte bancaire, sans délai.</span></div>
-      </div>
-      <div class="benefit"><div class="check" aria-hidden="true"></div>
-        <div><strong>Tableau de bord complet</strong><span>Revenus en temps réel, statistiques, gestion fine de vos tarifs.</span></div>
-      </div>
-      <div class="benefit"><div class="check" aria-hidden="true"></div>
-        <div><strong>Confidentialité totale</strong><span>Votre identité reste privée. Aucune donnée n'est partagée publiquement.</span></div>
-      </div>
-      <div class="benefit"><div class="check" aria-hidden="true"></div>
-        <div><strong>Signalement instantané</strong><span>Un comportement déplacé suffit. Bannissement immédiat de l'utilisateur.</span></div>
-      </div>
-      <div class="benefit"><div class="check" aria-hidden="true"></div>
-        <div><strong>Parrainage rémunéré</strong><span>5 € reversés pour chaque filleule qui rejoint Princesse.</span></div>
-      </div>
-    </div>
-
-    <div class="launch-offer reveal">
-      <div class="launch-offer-decor" aria-hidden="true">
-        <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 3"/><circle cx="30" cy="30" r="20" fill="none" stroke="currentColor" stroke-width="0.6"/></svg>
-      </div>
-      <div class="launch-offer-inner">
-        <div class="launch-offer-eyebrow">
-          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 2 L12 7 L17 7.5 L13 11 L14 16 L10 13.5 L6 16 L7 11 L3 7.5 L8 7 Z" fill="currentColor"/></svg>
-          Offre de lancement
+    <div class="creatrices-card">
+      <div class="creatrices-grid">
+        <div class="creatrices-visual reveal">
+          <div class="creatrices-photo">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900&q=80&auto=format&fit=crop" alt="Créatrice Princesse souriante avec son téléphone" loading="lazy" />
+          </div>
+          <div class="creatrices-earnings">
+            <div class="earnings-header">
+              <div class="earnings-title">Vos revenus du mois</div>
+              <div class="earnings-period">Novembre 2026</div>
+            </div>
+            <div class="earnings-amount">2 847<span>€</span></div>
+            <div class="earnings-chart" aria-hidden="true">
+              <div class="bar" style="height: 38%"></div>
+              <div class="bar" style="height: 52%"></div>
+              <div class="bar" style="height: 44%"></div>
+              <div class="bar" style="height: 71%"></div>
+              <div class="bar" style="height: 64%"></div>
+              <div class="bar" style="height: 88%"></div>
+              <div class="bar" style="height: 76%"></div>
+            </div>
+            <div class="earnings-footer">
+              <span>↗ +24% vs. mois dernier</span>
+              <span class="stripe-badge">via Stripe</span>
+            </div>
+          </div>
         </div>
-        <h3 class="launch-offer-title">10 € offerts aux <em>100 premières créatrices</em> inscrites.</h3>
-        <p class="launch-offer-sub">Un bonus de bienvenue versé sur votre solde Princesse à votre premier paiement reçu.</p>
-      </div>
-    </div>
 
-    <div class="cta-center reveal">
-      <a href="#waitlist" class="btn btn-primary btn-lg">Créer mon profil créatrice</a>
-      <span class="cta-note">Inscription en moins de 3 minutes · Validation sous 24h</span>
+        <div class="creatrices-copy reveal">
+          <div class="section-eyebrow">— Pour les créatrices</div>
+          <h2 class="section-title">Devenez créatrice<br/><span class="title-accent">Princesse.</span></h2>
+          <p class="section-lede">
+            Transformez votre temps en revenu, en toute sécurité. Vous gardez le contrôle, nous prenons soin du reste.
+          </p>
+
+          <div class="benefits-list">
+            <div class="benefit">
+              <div class="check" aria-hidden="true"></div>
+              <div><b>Vous fixez vos tarifs</b><span>Sur chaque type d'interaction : message, appel audio, accès photos.</span></div>
+            </div>
+            <div class="benefit">
+              <div class="check" aria-hidden="true"></div>
+              <div><b>Paiements automatiques</b><span>Via Stripe Connect, directement sur votre compte bancaire.</span></div>
+            </div>
+            <div class="benefit">
+              <div class="check" aria-hidden="true"></div>
+              <div><b>Tableau de bord complet</b><span>Revenus en temps réel, statistiques, gestion fine des tarifs.</span></div>
+            </div>
+            <div class="benefit">
+              <div class="check" aria-hidden="true"></div>
+              <div><b>Confidentialité totale</b><span>Votre identité n'est jamais partagée publiquement.</span></div>
+            </div>
+            <div class="benefit">
+              <div class="check" aria-hidden="true"></div>
+              <div><b>Signalement instantané</b><span>Un comportement déplacé = bannissement immédiat.</span></div>
+            </div>
+            <div class="benefit">
+              <div class="check" aria-hidden="true"></div>
+              <div><b>Parrainage rémunéré</b><span>5 € reversés par filleule qui rejoint Princesse.</span></div>
+            </div>
+          </div>
+
+          <div class="launch-offer">
+            <div class="launch-offer-tag">
+              <svg viewBox="0 0 16 16" width="13" height="13"><path d="M8 1 L10 6 L15 6.5 L11 10 L12 15 L8 12.5 L4 15 L5 10 L1 6.5 L6 6 Z" fill="currentColor"/></svg>
+              Offre de lancement
+            </div>
+            <div class="launch-offer-text">
+              <b>10 € offerts</b> aux 100 premières créatrices inscrites — versés à votre premier paiement reçu.
+            </div>
+          </div>
+
+          <div class="creatrices-cta">
+            <a href="#waitlist" class="btn btn-primary btn-lg">
+              Créer mon profil créatrice
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <span class="cta-note">Inscription en 3 min · Validation sous 24h</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== POUR LES MEMBRES ===================== -->
+<!-- ===================== MEMBRES ===================== -->
 <section class="section membres" id="membres">
   <div class="container">
     <div class="section-head reveal">
       <div class="section-eyebrow">— Pour les membres</div>
-      <h2 class="section-title">Rejoignez les hommes<br/><em>Princesse.</em></h2>
+      <h2 class="section-title">Rejoignez les hommes <span class="title-accent">Princesse.</span></h2>
       <p class="section-lede">
         Accédez à des femmes authentiques, vérifiées, disponibles. Sans illusion, sans bot, sans détour.
       </p>
     </div>
 
     <div class="steps">
-      <div class="step reveal">
-        <div class="step-number">01</div>
-        <div class="step-icon">
-          <svg viewBox="0 0 64 64" aria-hidden="true">
-            <rect x="14" y="10" width="36" height="44" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="32" cy="26" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M22 44 Q32 36 42 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M8 18 L14 14 L14 22 Z" fill="currentColor" opacity="0.4"/>
-            <path d="M56 46 L50 50 L50 42 Z" fill="currentColor" opacity="0.4"/>
-          </svg>
+      <article class="step reveal">
+        <div class="step-photo">
+          <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=600&q=80&auto=format&fit=crop" alt="" loading="lazy" />
+          <div class="step-number">01</div>
         </div>
-        <h3>Découvrez</h3>
-        <p>Parcourez des profils 100% authentiques au format swipe. Chaque femme est unique, présente, réelle.</p>
-        <span class="step-note">Chaque profil est vérifié par pièce d'identité.</span>
-      </div>
+        <div class="step-content">
+          <h3>Découvrez</h3>
+          <p>Parcourez des profils 100% authentiques au format swipe. Chaque femme est unique, présente, réelle.</p>
+          <div class="step-note">Vérifiée par pièce d'identité</div>
+        </div>
+      </article>
 
-      <div class="step reveal">
-        <div class="step-number">02</div>
-        <div class="step-icon">
-          <svg viewBox="0 0 64 64" aria-hidden="true">
-            <path d="M10 18 C10 14 13 12 17 12 H37 C41 12 44 14 44 18 V32 C44 36 41 38 37 38 H22 L14 46 V38 H17 C13 38 10 36 10 32 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M48 26 C52 28 54 32 54 36 V46 C54 50 51 52 47 52 H35 L29 58 V52 H32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-          </svg>
+      <article class="step reveal">
+        <div class="step-photo">
+          <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&q=80&auto=format&fit=crop" alt="" loading="lazy" />
+          <div class="step-number">02</div>
         </div>
-        <h3>Discutez</h3>
-        <p>Échangez par message ou appel audio, à votre rythme. Chaque conversation est privée et chiffrée.</p>
-        <span class="step-note">Chaque profil est vérifié par pièce d'identité.</span>
-      </div>
+        <div class="step-content">
+          <h3>Discutez</h3>
+          <p>Échangez par message ou appel audio, à votre rythme. Chaque conversation est privée et chiffrée.</p>
+          <div class="step-note">Chiffrement de bout en bout</div>
+        </div>
+      </article>
 
-      <div class="step reveal">
-        <div class="step-number">03</div>
-        <div class="step-icon">
-          <svg viewBox="0 0 64 64" aria-hidden="true">
-            <rect x="8" y="18" width="48" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
-            <rect x="8" y="24" width="48" height="6" fill="currentColor" opacity="0.2"/>
-            <path d="M14 40 H22 M28 40 H34" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="46" cy="40" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          </svg>
+      <article class="step reveal">
+        <div class="step-photo">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80&auto=format&fit=crop" alt="" loading="lazy" />
+          <div class="step-number">03</div>
         </div>
-        <h3>Payez à l'usage</h3>
-        <p>Uniquement ce que vous utilisez. Pas d'abonnement caché, pas de renouvellement automatique.</p>
-        <span class="step-note">Chaque profil est vérifié par pièce d'identité.</span>
-      </div>
+        <div class="step-content">
+          <h3>Payez à l'usage</h3>
+          <p>Uniquement ce que vous utilisez. Aucun abonnement caché, aucun renouvellement automatique.</p>
+          <div class="step-note">Crédits Princesse · Sans engagement</div>
+        </div>
+      </article>
     </div>
 
     <div class="cta-center reveal">
-      <a href="#waitlist" class="btn btn-primary btn-lg">Rejoindre Princesse</a>
+      <a href="#waitlist" class="btn btn-primary btn-lg">
+        Rejoindre Princesse
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
       <span class="cta-note">Réservez votre accès au lancement</span>
     </div>
   </div>
@@ -336,84 +506,78 @@
 <section class="section securite" id="securite">
   <div class="container">
     <div class="section-head reveal">
-      <div class="section-eyebrow">— Sécurité & confidentialité</div>
-      <h2 class="section-title">Votre sécurité est<br/><em>notre obsession.</em></h2>
+      <div class="section-eyebrow">— Sécurité &amp; confidentialité</div>
+      <h2 class="section-title">Votre sécurité est<br/><span class="title-accent">notre obsession.</span></h2>
     </div>
+
     <div class="security-grid">
-      <div class="security-card reveal">
+      <article class="security-card reveal">
         <div class="security-icon">
-          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="12" width="24" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="20" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 28 Q20 24 24 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="12" width="24" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="20" cy="20" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 28 Q20 24 24 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         </div>
         <h4>Vérification d'identité</h4>
-        <p>Obligatoire pour toutes les créatrices. Pièce officielle et selfie de contrôle.</p>
-      </div>
-      <div class="security-card reveal">
+        <p>Obligatoire pour toutes les créatrices. Pièce officielle + selfie de contrôle dynamique.</p>
+      </article>
+
+      <article class="security-card reveal">
         <div class="security-icon">
-          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="18" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 18 V13 C14 10 17 8 20 8 C23 8 26 10 26 13 V18" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="25" r="1.5" fill="currentColor"/></svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="18" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 18 V13 C14 10 17 8 20 8 C23 8 26 10 26 13 V18" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="20" cy="25" r="1.6" fill="currentColor"/></svg>
         </div>
         <h4>Données chiffrées</h4>
-        <p>Chiffrement de bout en bout des messages. Conformité RGPD totale, serveurs en Europe.</p>
-      </div>
-      <div class="security-card reveal">
+        <p>Messages chiffrés de bout en bout. Conformité RGPD totale. Serveurs hébergés en France.</p>
+      </article>
+
+      <article class="security-card reveal">
         <div class="security-icon">
-          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5 L8 22 H17 L15 34 L30 16 H21 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5 L8 22 H17 L15 34 L30 16 H21 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </div>
         <h4>Signalement en un clic</h4>
-        <p>Action immédiate. Notre équipe de modération est disponible 24h/24, 7j/7.</p>
-      </div>
-      <div class="security-card reveal">
+        <p>Action immédiate. Modération humaine disponible 24h/24, 7j/7, prête à intervenir.</p>
+      </article>
+
+      <article class="security-card reveal">
         <div class="security-icon">
-          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="11" y1="11" x2="29" y2="29" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="11" y1="11" x2="29" y2="29" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </div>
         <h4>Bannissement instantané</h4>
-        <p>Tolérance zéro. Tout comportement inapproprié entraîne l'exclusion définitive.</p>
-      </div>
+        <p>Tolérance zéro. Tout comportement inapproprié entraîne une exclusion définitive de la plateforme.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ===================== COMMENT ÇA MARCHE ===================== -->
+<!-- ===================== HOW IT WORKS ===================== -->
 <section class="section how">
   <div class="container">
     <div class="section-head reveal">
       <div class="section-eyebrow">— Comment ça marche</div>
-      <h2 class="section-title">Deux parcours,<br/><em>un même équilibre.</em></h2>
+      <h2 class="section-title">Deux parcours,<br/><span class="title-accent">un même équilibre.</span></h2>
     </div>
 
     <div class="how-split">
       <div class="how-col how-col-women reveal">
         <div class="how-col-header">
           <span class="how-col-eyebrow">Côté créatrice</span>
-          <h3>Elle décide. Elle gagne.</h3>
+          <h3>Elle décide.<br/>Elle gagne.</h3>
         </div>
         <ol class="how-list">
-          <li><span class="how-num">1</span><div><strong>Création du profil</strong><span>Vérification d'identité, photos, présentation.</span></div></li>
-          <li><span class="how-num">2</span><div><strong>Définition des tarifs</strong><span>Message, appel, accès photos — elle fixe les prix.</span></div></li>
-          <li><span class="how-num">3</span><div><strong>Interactions choisies</strong><span>Elle répond à qui elle veut, quand elle veut.</span></div></li>
-          <li><span class="how-num">4</span><div><strong>Revenus versés</strong><span>Stripe Connect, virement automatique, sans intermédiaire.</span></div></li>
+          <li><span class="how-num">1</span><div><b>Création du profil</b><span>Vérification d'identité, photos, présentation.</span></div></li>
+          <li><span class="how-num">2</span><div><b>Définition des tarifs</b><span>Message, appel, accès photos — elle fixe les prix.</span></div></li>
+          <li><span class="how-num">3</span><div><b>Interactions choisies</b><span>Elle répond à qui elle veut, quand elle veut.</span></div></li>
+          <li><span class="how-num">4</span><div><b>Revenus versés</b><span>Stripe Connect, virement automatique, sans intermédiaire.</span></div></li>
         </ol>
-      </div>
-
-      <div class="how-divider" aria-hidden="true">
-        <div class="how-divider-line"></div>
-        <div class="how-divider-emblem">
-          <svg viewBox="0 0 32 24" aria-hidden="true">
-            <path d="M2 20 L5 6 L11 14 L16 4 L21 14 L27 6 L30 20 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
-          </svg>
-        </div>
-        <div class="how-divider-line"></div>
       </div>
 
       <div class="how-col how-col-men reveal">
         <div class="how-col-header">
           <span class="how-col-eyebrow">Côté membre</span>
-          <h3>Il choisit. Il échange.</h3>
+          <h3>Il choisit.<br/>Il échange.</h3>
         </div>
         <ol class="how-list">
-          <li><span class="how-num">1</span><div><strong>Inscription</strong><span>Création de compte en moins d'une minute.</span></div></li>
-          <li><span class="how-num">2</span><div><strong>Découverte</strong><span>Profils authentiques au format swipe, par affinité.</span></div></li>
-          <li><span class="how-num">3</span><div><strong>Paiement à l'usage</strong><span>Crédits Princesse, jamais d'abonnement caché.</span></div></li>
-          <li><span class="how-num">4</span><div><strong>Conversation</strong><span>Échanges privés, chiffrés, à son rythme.</span></div></li>
+          <li><span class="how-num">1</span><div><b>Inscription</b><span>Création de compte en moins d'une minute.</span></div></li>
+          <li><span class="how-num">2</span><div><b>Découverte</b><span>Profils authentiques au format swipe, par affinité.</span></div></li>
+          <li><span class="how-num">3</span><div><b>Paiement à l'usage</b><span>Crédits Princesse, jamais d'abonnement caché.</span></div></li>
+          <li><span class="how-num">4</span><div><b>Conversation</b><span>Échanges privés, chiffrés, à son rythme.</span></div></li>
         </ol>
       </div>
     </div>
@@ -429,7 +593,7 @@
   <div class="container faq-container">
     <div class="section-head reveal">
       <div class="section-eyebrow">— Questions fréquentes</div>
-      <h2 class="section-title">Tout ce qu'il faut <em>savoir.</em></h2>
+      <h2 class="section-title">Tout ce qu'il faut <span class="title-accent">savoir.</span></h2>
     </div>
     <div class="faq-list">
       <details class="faq-item reveal" open>
@@ -469,7 +633,7 @@
           <span class="faq-toggle" aria-hidden="true"></span>
         </summary>
         <div class="faq-body">
-          <p>Tolérance zéro. Un signalement déclenche un examen immédiat par l'équipe de modération. En cas de comportement avéré (insulte, harcèlement, demande déplacée), l'utilisateur est banni définitivement et son paiement est remboursé à la créatrice. L'historique est conservé pour suivi judiciaire si nécessaire.</p>
+          <p>Tolérance zéro. Un signalement déclenche un examen immédiat par l'équipe de modération. En cas de comportement avéré (insulte, harcèlement, demande déplacée), l'utilisateur est banni définitivement et son paiement est remboursé à la créatrice.</p>
         </div>
       </details>
       <details class="faq-item reveal">
@@ -492,81 +656,104 @@
   </div>
 </section>
 
-<!-- ===================== WAITLIST / CTA FINAL ===================== -->
+<!-- ===================== WAITLIST ===================== -->
 <section class="section waitlist" id="waitlist">
-  <div class="waitlist-orb waitlist-orb-1" aria-hidden="true"></div>
-  <div class="waitlist-orb waitlist-orb-2" aria-hidden="true"></div>
-  <div class="container waitlist-inner reveal">
-    <div class="section-eyebrow waitlist-eyebrow">— Rejoignez le mouvement</div>
-    <h2 class="waitlist-title">Soyez parmi<br/><em>les premières.</em></h2>
-    <p class="waitlist-sub">
-      Princesse arrive bientôt. Inscrivez-vous pour être prévenu·e du lancement et bénéficier des avantages exclusifs réservés à la première vague.
-    </p>
+  <div class="waitlist-card reveal">
+    <div class="waitlist-orb waitlist-orb-1" aria-hidden="true"></div>
+    <div class="waitlist-orb waitlist-orb-2" aria-hidden="true"></div>
+    <div class="waitlist-inner">
+      <div class="section-eyebrow waitlist-eyebrow">— Rejoignez le mouvement</div>
+      <h2 class="waitlist-title">Soyez parmi<br/><span class="title-accent">les premières.</span></h2>
+      <p class="waitlist-sub">
+        Princesse arrive bientôt. Inscrivez-vous pour être prévenu·e du lancement et bénéficier des avantages exclusifs réservés à la première vague.
+      </p>
 
-    <form class="waitlist-form" id="waitlist-form" novalidate>
-      <div class="waitlist-role">
-        <label class="role-option">
-          <input type="radio" name="role" value="creatrice" checked />
-          <span>Je suis une créatrice</span>
-        </label>
-        <label class="role-option">
-          <input type="radio" name="role" value="membre" />
-          <span>Je suis un membre</span>
-        </label>
-      </div>
-      <div class="waitlist-input-row">
-        <input type="email" name="email" placeholder="Votre adresse email" required aria-label="Adresse email" />
-        <button type="submit" class="btn btn-gold btn-lg">M'inscrire</button>
-      </div>
-      <p class="waitlist-legal">En vous inscrivant, vous acceptez d'être contacté·e au sujet du lancement de Princesse. Désabonnement en un clic.</p>
-      <div class="waitlist-success" id="waitlist-success" hidden>
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12 L11 15 L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>Vous y êtes. Nous vous écrirons avant tout le monde.</span>
-      </div>
-    </form>
+      <form class="waitlist-form" id="waitlist-form" novalidate>
+        <div class="waitlist-role">
+          <label class="role-option">
+            <input type="radio" name="role" value="creatrice" checked />
+            <span>Je suis une créatrice</span>
+          </label>
+          <label class="role-option">
+            <input type="radio" name="role" value="membre" />
+            <span>Je suis un membre</span>
+          </label>
+        </div>
+        <div class="waitlist-input-row">
+          <input type="email" name="email" placeholder="Votre adresse email" required aria-label="Adresse email" />
+          <button type="submit" class="btn btn-primary btn-lg">M'inscrire</button>
+        </div>
+        <p class="waitlist-legal">En vous inscrivant, vous acceptez d'être contacté·e au sujet du lancement de Princesse. Désabonnement en un clic.</p>
+        <div class="waitlist-success" id="waitlist-success" hidden>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12 L11 15 L16 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Vous y êtes. Nous vous écrirons avant tout le monde.</span>
+        </div>
+      </form>
+    </div>
   </div>
 </section>
 
 <!-- ===================== FOOTER ===================== -->
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <div class="logo footer-logo">
-        <svg class="logo-crown" viewBox="0 0 32 24" aria-hidden="true">
-          <path d="M2 20 L5 6 L11 14 L16 4 L21 14 L27 6 L30 20 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-          <circle cx="5" cy="6" r="1.4" fill="currentColor"/>
-          <circle cx="16" cy="4" r="1.4" fill="currentColor"/>
-          <circle cx="27" cy="6" r="1.4" fill="currentColor"/>
-          <line x1="2" y1="22" x2="30" y2="22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
-        <span class="logo-word">Princesse</span>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo footer-logo">
+          <span class="logo-mark">
+            <svg viewBox="0 0 32 32" width="32" height="32">
+              <defs>
+                <linearGradient id="footerLogoGrad" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#C084FC"/>
+                  <stop offset="1" stop-color="#A855F7"/>
+                </linearGradient>
+              </defs>
+              <circle cx="16" cy="16" r="14" fill="url(#footerLogoGrad)"/>
+              <path d="M9 21 L11 11 L15 17 L16 9 L17 17 L21 11 L23 21 Z" fill="white" opacity="0.96"/>
+            </svg>
+          </span>
+          <span class="logo-text">
+            <span class="logo-word">Princesse</span>
+            <span class="logo-sub">App de rencontre</span>
+          </span>
+        </div>
+        <p class="footer-tag">L'authenticité a une valeur. La première application de rencontre française qui rémunère les femmes pour chaque conversation.</p>
+        <div class="footer-social" aria-label="Réseaux sociaux">
+          <a href="#" aria-label="Instagram" class="social-link">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+          </a>
+          <a href="#" aria-label="TikTok" class="social-link">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14 4 V14.5 C14 16.4 12.4 18 10.5 18 C8.6 18 7 16.4 7 14.5 C7 12.6 8.6 11 10.5 11 V14 C10.2 14 10 14.2 10 14.5 C10 14.8 10.2 15 10.5 15 C10.8 15 11 14.8 11 14.5 V4 H14 Z M14 4 C14 6 16 8 18 8 V11 C16.5 11 15 10.5 14 9.7" fill="currentColor"/></svg>
+          </a>
+        </div>
       </div>
-      <p class="footer-tag">L'authenticité a une valeur.</p>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Princesse</h5>
+          <a href="#concept">Concept</a>
+          <a href="#securite">Sécurité</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h5>Créatrices</h5>
+          <a href="#creatrices">Devenir créatrice</a>
+          <a href="#waitlist">Liste d'attente</a>
+          <a href="#">Aide créatrice</a>
+        </div>
+        <div class="footer-col">
+          <h5>Légal</h5>
+          <a href="#">Mentions légales</a>
+          <a href="#">CGU</a>
+          <a href="#">Confidentialité</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
     </div>
 
-    <div class="footer-links">
-      <a href="#">Mentions légales</a>
-      <a href="#">CGU</a>
-      <a href="#">Politique de confidentialité</a>
-      <a href="#">Contact</a>
-    </div>
-
-    <div class="footer-social" aria-label="Réseaux sociaux">
-      <a href="#" aria-label="Instagram" class="social-link">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-      </a>
-      <a href="#" aria-label="TikTok" class="social-link">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 4 V14.5 C14 16.4 12.4 18 10.5 18 C8.6 18 7 16.4 7 14.5 C7 12.6 8.6 11 10.5 11 V14 C10.2 14 10 14.2 10 14.5 C10 14.8 10.2 15 10.5 15 C10.8 15 11 14.8 11 14.5 V4 H14 Z M14 4 C14 6 16 8 18 8 V11 C16.5 11 15 10.5 14 9.7" fill="currentColor"/></svg>
-      </a>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <div class="container footer-bottom-inner">
+    <div class="footer-bottom">
       <span>© 2026 Princesse — Marque française.</span>
       <span class="footer-stripe">
-        Paiements sécurisés via
-        <svg viewBox="0 0 60 25" width="44" height="18" aria-hidden="true"><text x="0" y="18" font-family="Manrope, sans-serif" font-weight="700" font-size="18" fill="currentColor" letter-spacing="-0.5">Stripe</text></svg>
+        Paiements sécurisés via <b>Stripe</b>
       </span>
     </div>
   </div>
